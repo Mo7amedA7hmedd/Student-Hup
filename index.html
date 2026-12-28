@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>دليل الطالب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Caladea:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+<div id="splash-screen">
+  <div class="splash-box">
+    <div class="splash-logo">🎓</div>
+    <div class="splash-title">الدليل الإرشادي للطالب</div>
+    <button class="splash-btn" onclick="enterSite()">ادخل البوابة</button>
+    <div class="splash-foot">اضغط للدخول</div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()" aria-hidden="true"></div>
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-circle">🎓</div>
+    <div class="logo-text"><h1>الدليل الإرشادي للطالب</h1><p>كل اللي محتاجه في مكان واحد</p></div>
+  </div>
+  <nav>
+    <div class="nav-section" data-sec="main">
+      <div class="nav-label" onclick="toggleNavSection(this)"><span data-ar="رئيسي" data-en="Main">رئيسي</span><span class="nl-arrow">▾</span></div>
+      <div class="nav-section-body">
+      <button class="nav-btn active" onclick="show('home')"><span class="ni">🏠</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+      <button class="nav-btn" onclick="show('gpa')"><span class="ni">📊</span><span data-ar="حاسبة GPA" data-en="GPA Calculator">حاسبة GPA</span></button>
+      <button class="nav-btn" onclick="show('wheel')"><span class="ni">🎡</span><span data-ar="عجلة الحظ — ذاكر مادتك" data-en="Study Wheel">عجلة الحظ — ذاكر مادتك</span></button>
+      <button class="nav-btn" onclick="show('tracker')"><span class="ni">📚</span><span data-ar="متابعة المذاكرة" data-en="Study Tracker">متابعة المذاكرة</span></button>
+      <button class="nav-btn" onclick="show('majors')"><span class="ni">💡</span><span data-ar="التخصصات" data-en="Majors">التخصصات</span></button>
+      <button class="nav-btn" onclick="show('trackfinder')"><span class="ni">🧭</span><span data-ar="اختبار اختيار التخصص" data-en="Track Finder Quiz">اختبار اختيار التخصص</span></button>
+      </div>
+    </div>
+    <div class="nav-section collapsed" data-sec="academic">
+      <div class="nav-label" onclick="toggleNavSection(this)"><span data-ar="الأكاديمي" data-en="Academic">الأكاديمي</span><span class="nl-arrow">▾</span></div>
+      <div class="nav-section-body">
+      <button class="nav-btn" onclick="show('grades')"><span class="ni">🎯</span><span data-ar="الدرجات" data-en="Grades">الدرجات</span></button>
+      <button class="nav-btn" onclick="show('exams')"><span class="ni">📋</span><span data-ar="قواعد الامتحانات" data-en="Exams">قواعد الامتحانات</span></button>
+      <button class="nav-btn" onclick="show('placement')"><span class="ni">✏️</span><span data-ar="Placement Test" data-en="Placement">Placement Test</span></button>
+      </div>
+    </div>
+    <div class="nav-section collapsed" data-sec="resources">
+      <div class="nav-label" onclick="toggleNavSection(this)"><span data-ar="تطوير ومصادر" data-en="Resources">تطوير ومصادر</span><span class="nl-arrow">▾</span></div>
+      <div class="nav-section-body">
+      <button class="nav-btn" onclick="show('technical_foundations')"><span class="ni">🧱</span><span data-ar="Technical Foundations" data-en="Technical Foundations">Technical Foundations</span></button>
+      <button class="nav-btn" onclick="show('youtube_channels')"><span class="ni">▶️</span><span data-ar="قنوات يوتيوب" data-en="YouTube Channels">قنوات يوتيوب</span></button>
+      <button class="nav-btn" onclick="show('courses_extra')"><span class="ni">🎓</span><span data-ar="كورسات ومنصات تعليمية" data-en="Courses & Platforms">كورسات ومنصات تعليمية</span></button>
+      <button class="nav-btn" onclick="show('english')"><span class="ni">🌍</span><span data-ar="تعلم الإنجليزي" data-en="Learn English">تعلم الإنجليزي</span></button>
+      <button class="nav-btn" onclick="show('problemsolving')"><span class="ni">🧩</span><span data-ar="Problem Solving" data-en="Problem Solving">Problem Solving</span></button>
+      <button class="nav-btn" onclick="show('devtools_pro')"><span class="ni">🧰</span><span data-ar="أدوات المطور والاختبار" data-en="Dev Tools & Testing">أدوات المطور والاختبار</span></button>
+      <button class="nav-btn" onclick="show('misc_dev_tools')"><span class="ni">🧩</span><span data-ar="أدوات متفرقة مفيدة" data-en="Misc Useful Tools">أدوات متفرقة مفيدة</span></button>
+      <button class="nav-btn" onclick="show('trainings')"><span class="ni">🏛️</span><span data-ar="منح وتدريب (ITI/DEPI)" data-en="Training & Grants">منح وتدريب (ITI/DEPI)</span></button>
+      <button class="nav-btn" onclick="show('dr_mostafa_saad')"><span class="ni">👨‍🏫</span><span data-ar="كورسات " data-en="Dr. Mostafa Saad Courses">كورسات</span></button>
+      <button class="nav-btn" onclick="show('devtools')"><span class="ni">🛠️</span><span data-ar="أدوات المطور" data-en="Dev Tools">أدوات المطور</span></button>
+      <button class="nav-btn" onclick="show('github')"><span class="ni">🐙</span><span data-ar="GitHub" data-en="GitHub">GitHub</span></button>
+      <button class="nav-btn" onclick="show('linkedin')"><span class="ni">💼</span><span data-ar="لينكد إن" data-en="LinkedIn">لينكد إن</span></button>
+      <button class="nav-btn" onclick="show('email')"><span class="ni">📧</span><span data-ar="الإيميل الجامعي" data-en="Uni Email">الإيميل الجامعي</span></button>
+      </div>
+    </div>
+    <div class="nav-section collapsed" data-sec="more">
+      <div class="nav-label" onclick="toggleNavSection(this)"><span data-ar="أخرى" data-en="More">أخرى</span><span class="nl-arrow">▾</span></div>
+      <div class="nav-section-body">
+      <button class="nav-btn" onclick="show('after-grad')"><span class="ni">💼</span><span data-ar="بعد التخرج" data-en="After Graduation">بعد التخرج</span></button>
+      <button class="nav-btn" onclick="show('project')"><span class="ni">🎯</span><span data-ar="مشروع التخرج" data-en="Grad Project">مشروع التخرج</span></button>
+      <button class="nav-btn" onclick="show('laptop')"><span class="ni">💻</span><span data-ar="دليل اللابتوب" data-en="Laptop Guide">دليل اللابتوب</span></button>
+      <button class="nav-btn" onclick="show('certificates')"><span class="ni">🎖️</span><span data-ar="الشهادات" data-en="Certs">الشهادات</span></button>
+      <button class="nav-btn" onclick="show('contact')"><span class="ni">📞</span><span data-ar="التواصل" data-en="Contact">التواصل</span></button>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<div id="main" role="main">
+  <div id="topbar">
+    <div style="display:flex;align-items:center;gap:9px">
+      <button id="menu-toggle" onclick="toggleSidebar()" aria-label="فتح/إغلاق القائمة الجانبية" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
+      <h2 id="page-title">الرئيسية</h2>
+    </div>
+    <div class="topbar-actions">
+      <button class="toggle-btn" onclick="toggleDark()" id="dark-btn">🌙 Dark</button>
+      <button class="toggle-btn" onclick="toggleLang()" id="lang-btn">🌐 EN</button>
+    </div>
+  </div>
+
+  
+  <div id="site-search-bar" style="position:sticky;z-index:99;background:var(--card-bg);border-bottom:1px solid var(--border);padding:8px 14px;box-shadow:var(--shadow)">
+    <div style="position:relative;max-width:640px;margin:0 auto">
+      <input id="site-search-input" type="text" autocomplete="off" role="searchbox" aria-label="بحث في الدليل"
+        placeholder="🔍 دور على أي حاجة في الدليل... (TMA, GPA, باسورد الإيميل، الخ)"
+        data-ar-ph="🔍 دور على أي حاجة في الدليل... (TMA, GPA, باسورد الإيميل، الخ)"
+        data-en-ph="🔍 Search anything in the guide... (TMA, GPA, email password, etc.)"
+        style="width:100%;padding:9px 34px 9px 34px;border:1px solid var(--border);border-radius:20px;font-family:'Cairo',sans-serif;font-size:12.5px;background:var(--input-bg);color:var(--text)">
+      <button id="site-search-clear" type="button" onclick="siteSearchClear()" aria-label="مسح البحث" style="display:none;position:absolute;top:50%;transform:translateY(-50%);left:8px;background:none;border:none;cursor:pointer;font-size:13px;color:var(--text-muted);padding:4px">✕</button>
+      <div id="site-search-results" style="display:none;position:absolute;top:calc(100% + 6px);right:0;left:0;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-md);max-height:380px;overflow-y:auto;z-index:150"></div>
+    </div>
+  </div>
+
+  <div id="content">
+
+</div>
+</div>
+
+<div id="mobile-nav-bar"></div>
+
+<div id="pdf-print-area"></div>
+
+<script src="sections/sec-home.js"></script>
+<script src="sections/sec-gpa.js"></script>
+<script src="sections/sec-wheel.js"></script>
+<script src="sections/sec-tracker.js"></script>
+<script src="sections/sec-grades.js"></script>
+<script src="sections/sec-placement.js"></script>
+<script src="sections/sec-exams.js"></script>
+<script src="sections/sec-after-grad.js"></script>
+<script src="sections/sec-certificates.js"></script>
+<script src="sections/sec-devtools.js"></script>
+<script src="sections/sec-laptop.js"></script>
+<script src="sections/sec-contact.js"></script>
+<script src="sections/sec-email.js"></script>
+<script src="sections/sec-github.js"></script>
+<script src="sections/sec-linkedin.js"></script>
+<script src="sections/sec-majors.js"></script>
+<script src="sections/sec-trackfinder.js"></script>
+<script src="sections/sec-project.js"></script>
+<script src="sections/sec-youtube_channels.js"></script>
+<script src="sections/sec-trainings.js"></script>
+<script src="sections/sec-dr_mostafa_saad.js"></script>
+<script src="sections/sec-courses_extra.js"></script>
+<script src="sections/sec-english.js"></script>
+<script src="sections/sec-technical_foundations.js"></script>
+<script src="sections/sec-problemsolving.js"></script>
+<script src="sections/sec-devtools_pro.js"></script>
+<script src="sections/sec-misc_dev_tools.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
